@@ -1,0 +1,387 @@
+/* Reset chung */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+    background: #bde3f6;
+}
+
+/* Hero Section */
+.hero {
+    height: 70vh;
+    background: url("../images/background1.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    color: white;
+    padding: 60px 200px 80px 60px;
+    gap: 80px;
+}
+.hero-content{
+    display: block;
+    text-align: center;
+}
+
+.hero-image img{
+    max-width: 400px; /* thu nhỏ */
+    max-height: 400px;
+    border-radius: 10px;
+    display: inline-block;
+    align-items: flex-start;
+}
+.hero-content {
+    text-align: left; /* chữ canh trái */
+    color: #21244D;
+}
+
+.hero-content h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+
+/* Content Section */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 10%;
+    text-align: center;
+    border-color: #7ccae4;
+    color: #21244D;
+    border-radius: 10px;
+    background: rgba(114, 195, 248, 0.56);
+    margin: 40px auto;
+    min-height: 250px;
+    max-width: 1200px;
+    align-items: center;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.content:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(10,10,10,0.25);
+    background: linear-gradient(135deg, #414d88, #4aa2bd, #1cd6ce);;
+    outline: none;
+}
+
+.content p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 1.1rem;
+    color: rgba(33, 36, 77, 0.96);
+}
+/* Skills section - card grid */
+.skills {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 10%;
+    align-items: stretch;
+}
+.skills h1 {
+    text-align: center;
+    color: #21244D;
+}
+.skill-container {
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    max-height: 300px;
+}
+.skill-card {
+    display: flex;
+    scroll-snap-align: center;
+    text-decoration: none;
+    flex-direction: row;
+    justify-content: center;
+    height: 300px;
+    background: rgba(114, 195, 248, 0.56);
+    padding: 20px;
+    border-radius: 12px 2px 2px 12px;
+    color: #21244D;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    align-items: center;
+    margin-top: 20px;
+    backdrop-filter: blur(6px); /* nhẹ kiểu glass */
+}
+
+/* icon box */
+.skill-icon {
+    font-size: 128px;            /* emoji size */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    flex-shrink: 0;
+}
+
+/* text body */
+.skill-body h3 {
+    font-size: 2.05rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.6px;
+}
+
+.skill-body p {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: rgba(33, 36, 77, 0.96);
+}
+
+/* hover / focus effects */
+.skill-card:hover,
+.skill-card:focus {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(10,10,10,0.25);
+    background: linear-gradient(135deg, #414d88, #4aa2bd, #1cd6ce);;
+    outline: none;
+}
+
+.cards {
+    text-align: center;
+    padding: 40px 20px;
+    align-items: center;
+    color: #21244D;
+}
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;   /* Cho scroll ngang */
+    scroll-snap-type: x mandatory; /* (optional) snap đẹp */
+    max-width: 1200px;
+    margin:auto;
+}
+.cards .card, .cloud .card{
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 40px;
+    text-decoration: none; /* bỏ gạch chân link */
+    color: inherit; /* giữ màu text */
+}
+
+.cards .card img, .homework .card img {
+    width: 350px;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s ease; /* hiệu ứng hover */
+}
+
+.cards .card .overlay{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 25px;
+    font-size: 20px;
+    color: #2a4dbf;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+/* Hover effect */
+.cards .card:hover img, .homework .hwBody .card:hover img {
+    filter: brightness(0.8);
+    transform: translateY(-10px);
+}
+
+.cards .card:hover .overlay, .homework .hwBody .card:hover .detail {
+    background: linear-gradient(135deg, #9543A7, #4A26AB, #1cd6ce);
+    color: white;
+}
+
+.homework {
+    display: block;
+    justify-content: flex-start;
+    color: white;
+    padding: 60px 200px 80px 60px;
+    gap: 80px;
+    text-align: center;
+}
+.form-add {
+    display: block;
+    max-width: 900px;
+    margin-left: 20px;
+    background: #ffffff;
+    color: #21244D;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.form-add .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.form-add h2 {
+    text-align: left;
+}
+.form-add label {
+    width: 120px;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #075985;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-add input[type="text"],
+.form-add textarea,
+.form-add input[type="password"],
+.cloud input[type="password"]{
+    flex: 1;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    width: 250px;
+    border: 1px solid #cfeefd; /* pale sky border */
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    background: #fbfeff;
+}
+.form-add textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+.form-add input[type="text"]:focus,
+.form-add textarea:focus,
+.form-add input[type="password"]:focus
+{
+    border-color: #0284c7;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.12);
+}
+.form-add input[type="submit"] {
+    margin-top: 14px;
+    padding: 10px 18px;
+    background: linear-gradient(180deg,#06b6d4,#0284c7);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(2,132,199,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+/* button hover / active */
+.form-add input[type="submit"]:hover, .cloud input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(10,10,10,0.25);
+    background: linear-gradient(135deg, #9543A7, #4A26AB, #1cd6ce);
+}
+.cloud input[type="submit"] {
+    margin-top: 100px;
+    margin-right: 10px;
+    padding: 15px 30px;
+    background: linear-gradient(180deg,#06b6d4,#0284c7);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(2,132,199,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.homework .hwBody {
+    display: flex;
+    flex-direction: column; /* để card xếp dọc */
+    gap: 20px;
+    padding: 20px;
+    margin-top: 10px;
+}
+.hwBody .desc {
+    margin-top: 40px;
+    color: #21244D;
+    font-size: 20px;
+    max-width: 350px;
+}
+.homework .hwBody h2 {
+    margin-left: 20px;
+    display: flex;
+    color: #21244D;
+    font-size: 30px;
+}
+.homework .hwBody .detail {
+    transform: translateY(-150%);
+    background: rgba(255, 255, 255, 0.58);
+    padding: 10px 25px;
+    font-size: 20px;
+    color: #2a4dbf;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+.hwBody .cloud {
+    display: flex;
+    padding: 15px 30px;
+    justify-content: space-between;
+    background: #7ccae4;
+    color: #21244D;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    width: 1300px;
+    gap: 100px;
+    height: 400px;
+    transition: 0.6s ease;
+}
+
+.hwBody .cloud:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(10,10,10,0.25);
+    background: linear-gradient(135deg, #414d88, #4aa2bd, #1cd6ce);
+    outline: none;
+}
+
+.bg_image {
+    height: 300px;
+    background: url("../images/bggif.gif") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg2_image {
+    margin-top: 50px;
+    height: 300px;
+    background: url("../images/gif2.gif") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+::-webkit-scrollbar {
+    width: 7px;              /* Độ rộng scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: #b3e5fc;      /* Màu nền track */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(87, 176, 234, 0.56);      /* Màu cục kéo */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #01579b;      /* Màu khi hover */
+}

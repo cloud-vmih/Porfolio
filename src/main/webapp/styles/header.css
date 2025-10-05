@@ -1,0 +1,139 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Archivo, sans-serif
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 10vh;
+    background-color: #293462;;
+    padding: 10px 100px;
+    position: sticky;
+    top: 0;            /* dính trên cùng */
+    z-index: 1000;     /* nổi lên trên */
+}
+
+/* Logo */
+.logo img {
+    margin-top: 20px;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    /*font-size: 22px;
+    font-weight: bold*/;
+    text-decoration: none;
+}
+
+/* Menu ngang */
+.nav {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav li{
+    margin-left: 20px;
+}
+
+.nav li a{
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+.nav li a:hover{
+    background: linear-gradient(135deg, #9543A7, #4A26AB, #1cd6ce);
+    color: #293462;
+    border-radius: 5px;
+    transform: scale(1.05);       /* phóng to nhẹ */
+    box-shadow: 0 0 8px rgba(28, 214, 206, 0.6); /* đổ bóng */
+}
+.nav li a {
+    position: relative;
+}
+
+.menu-toggle {
+    display: none;
+}
+@media (max-width: 800px) {
+    .menu-toggle {
+        display: block;
+        font-size: 26px;
+        color: white;
+        cursor: pointer;
+
+    }
+    .menu-toggle:hover {
+        transform: scale(1.2); /* phóng to */
+        color: #4A26AB;
+        /* vàng sáng */
+        text-shadow: 0 0 10px #21244D   ;
+    }
+
+    .header {
+        padding: 10px 30px;
+    }
+    .nav {
+        display: none;              /* Ẩn menu ngang */
+        flex-direction: column;     /* Cho dọc */
+        width: 180px;
+        background: #293462;
+        position: absolute;
+        top: 60px; /* dưới header */
+        padding: 0px;
+        border-radius: 5%;
+        opacity: 0;             /* ẩn lúc đầu */
+        transform: translateY(-20px); /* trượt lên */
+        transition: all 0.3s ease;
+    }
+
+    .nav.active {
+        display: flex;  /* Khi bấm toggle mới hiện */
+        cursor: pointer;
+        padding: 10px 35px 20px 20px;
+        font-size: 16px;
+        opacity: 1;             /* hiện dần */
+        transform: translateY(0); /* trượt xuống */
+    }
+
+    .nav li {
+        justify-content: left;
+        padding: 10px 0;
+        min-width: 150px;
+    }
+
+    .dropdown {
+        position: static; /* bỏ absolute đi */
+        width: 100%;
+    }
+
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .dropdown-content li a {
+        padding: 10px 15px;
+        display: flex;
+        background: #fedb39;
+        color: #293462;
+        border-radius: 4px;
+        margin: 2px 0;
+    }
+
+    .dropdown-content li a:hover {
+        background: linear-gradient(135deg, #9543A7, #4A26AB, #1cd6ce);
+        color: #fff;
+    }
+}
